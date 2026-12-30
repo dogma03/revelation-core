@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "core",
+  "title": [
+    "Основа",
+    "Core"
+  ],
+  "summary": [
+    "Общие настройки, тема, команды Quickshell. Без окон и фонового опроса.",
+    "Settings, theme and Quickshell IPC. No windows or background polling."
+  ],
+  "requires": [],
+  "entry": "SessionActions",
+  "binaries": [],
+  "shared": [
+    "WidgetPrefs.qml",
+    "WalPalette.qml",
+    "PanelCatalog.js",
+    "PanelEntrance.qml",
+    "AsciiReveal.qml",
+    "AsciiArt.js",
+    "AsciiCanvas.qml"
+  ],
+  "copies": {},
+  "packages": [
+    "quickshell"
+  ]
+}

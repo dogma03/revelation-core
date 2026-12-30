@@ -1,0 +1,8 @@
+//@ pragma DefaultEnv QT_QUICK_BACKEND = software
+import QtQuick
+import Quickshell
+
+// The composition is built from installed module manifests in dependency order.
+ShellRoot {
+    // @modules
+}
