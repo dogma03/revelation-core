@@ -23,6 +23,7 @@
   ],
   "copies": {},
   "packages": [
-    "quickshell"
+    "quickshell",
+    "xdg-utils"
   ]
 }

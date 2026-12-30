@@ -4,5 +4,6 @@ import Quickshell
 
 // The composition is built from installed module manifests in dependency order.
 ShellRoot {
+    ConfigWatch {}
     // @modules
 }

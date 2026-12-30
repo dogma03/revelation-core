@@ -11,6 +11,27 @@ QtObject {
     readonly property bool presenting: WidgetPrefs.presenting
     onPresentingChanged: if (presenting) closeAll()
 
+    function openSettings(section = "") {
+        const app = DesktopEntries.byId("kiroshi-control")
+        if (app?.command?.length) {
+            const args = section ? ["--section", section] : []
+            Quickshell.execDetached(Array.from(app.command).concat(args))
+            return
+        }
+        const aliases = {
+            desktop: "widgets", lifetime: "widgets", motion: "panels", openrgb: "lighting",
+            wallpaper: "wallpapers", interaction: "wallpapers", palettes: "wallpapers",
+            photo: "lock", emblem: "lock", lid: "lock", performance: "services",
+            ping: "services", power: "services", energy: "services", temperatures: "services",
+            headphones: "services", forecast: "services", stalls: "services", typing: "tools",
+            workspace: "tools", rules: "tools", privacy: "bar", boot: "osd"
+        }
+        const key = section ? (aliases[section] || section) : "bar"
+        const file = key !== "core" && Modules.has(key) ? key : "common"
+        const base = Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
+        Quickshell.execDetached(["xdg-open", base + "/revelation/" + file + ".toml"])
+    }
+
     // Register real layer windows so the external settings guard can confirm
     // that every connected screen still has a usable bar.
     property var barWindows: []

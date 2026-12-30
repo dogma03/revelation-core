@@ -1,0 +1,28 @@
+# Общие настройки Revelation. Сохрани файл для применения изменений.
+# Проверить все настройки в терминале можно командой revelation config check.
+language = "ru"                 # ru, en
+font = ""                       # Пустая строка оставляет шрифт темы
+accent = ""                     # Цвет палитры или свой цвет вида "#b18d75"
+opacity = 0.8                   # 0.6, 0.8, 1.0
+adaptive_palette = false        # Более тёплые тона вечером
+auto_presentation = true        # Скрывать личное при демонстрации экрана
+
+[ascii]
+enabled = true
+shell = true                    # Рамки и значки
+artwork = true                  # Обложки плеера
+web_covers = false              # Загрузка обложек по HTTPS
+low_battery = true              # Эффект при низком заряде
+custom = true
+symbols = "·:+=*#▓█"            # От 3 до 24 символов
+density = 1                     # 0.75, 1, 1.25
+speed = 1                       # 0.5, 1, 1.5, 2
+color = ""                      # Цвет темы или "#rrggbb"
+
+[borders]
+enabled = false
+width = 4                       # 0–12 пикселей
+opacity = 1.0                   # 0.25, 0.5, 0.75, 1
+active = ""
+inactive = ""
+corners = ""                    # "", "square", "cross"

@@ -31,14 +31,16 @@ QtObject {
     readonly property int letterSpacing: 1
 
     // ---- геометрия ------------------------------------------------
-    readonly property int barHeight: !Modules.has("bar") ? 0 : WidgetPrefs.barStyle === "compact" ? 24 : WidgetPrefs.barStyle === "spacious" ? 40 : 30
-    readonly property int pad: 10
+    readonly property int barHeight: !Modules.has("bar") ? 0
+        : WidgetPrefs.numberOption("barHeight", 24, 96, 0) ||
+            (WidgetPrefs.barStyle === "compact" ? 24 : WidgetPrefs.barStyle === "spacious" ? 40 : 30)
+    readonly property int pad: WidgetPrefs.numberOption("barPadding", 0, 96, 10)
     readonly property int gap: 6
     readonly property int radius: 0        // 0 = строго терминально, без скруглений
 
     // ---- поведение ------------------------------------------------
     readonly property string barPosition: WidgetPrefs.values.barEdge === "bottom" ? "bottom" : "top"     // "top" или "bottom"
-    readonly property string brand: "REVELATION"       // "" — скрыть логотип
+    readonly property string brand: typeof WidgetPrefs.values.barBrand === "string" ? WidgetPrefs.values.barBrand : "REVELATION"
     readonly property bool kanjiWeekday: true       // 金 вместо Fri
     readonly property bool blinkCursor: false        // мигающий блок в конце бара
     readonly property bool showCpu: true
@@ -48,16 +50,16 @@ QtObject {
     readonly property bool showMedia: true
     readonly property bool showWallpaper: true
     readonly property bool showPower: true
-    readonly property int mediaMaxWidth: 220
-    readonly property int telemetryInterval: 8
-    readonly property int telemetryPanelInterval: 1
+    readonly property int mediaMaxWidth: WidgetPrefs.numberOption("barMediaWidth", 64, 800, 220)
+    readonly property int telemetryInterval: WidgetPrefs.numberOption("telemetryInterval", 1, 300, 8)
+    readonly property int telemetryPanelInterval: WidgetPrefs.numberOption("telemetryPanelInterval", 1, 60, 1)
 
     // ---- уведомления ---------------------------------------------
     readonly property bool showNotifications: true
-    readonly property int toastWidth: 420           // ширина всплывающего тоста
-    readonly property real toastSoundVolume: 1.0  // громкость сигнала от 0 до 1
-    readonly property int toastTimeout: 6           // сек. для уведомлений с timeout=-1
-    readonly property int toastMax: 3               // сколько тостов видно одновременно
+    readonly property int toastWidth: WidgetPrefs.numberOption("toastWidth", 260, 900, 420)
+    readonly property real toastSoundVolume: WidgetPrefs.numberOption("toastVolume", 0, 100, 100) / 100
+    readonly property int toastTimeout: WidgetPrefs.numberOption("toastSeconds", 1, 60, 6)
+    readonly property int toastMax: WidgetPrefs.numberOption("toastMax", 1, 10, 3)
     readonly property int notifHistoryMax: 60       // глубина истории
 
     // ---- трей / сеть / bluetooth / раскладка ---------------------
@@ -65,10 +67,10 @@ QtObject {
     readonly property bool showWifi: true
     readonly property bool showBluetooth: true
     readonly property bool showLayout: true
-    readonly property int panelWidth: 400           // панели уведомлений / wifi / bt
+    readonly property int panelWidth: WidgetPrefs.numberOption("panelWidth", 340, 900, 400)
 
     // ---- лаунчер ---------------------------------------------------
-    readonly property int launcherWidth: 640
-    readonly property int launcherRows: 8           // сколько строк видно
-    readonly property int launcherRowHeight: 30
+    readonly property int launcherWidth: WidgetPrefs.numberOption("launcherWidth", 360, 1400, 640)
+    readonly property int launcherRows: WidgetPrefs.numberOption("launcherRows", 1, 20, 8)
+    readonly property int launcherRowHeight: WidgetPrefs.numberOption("launcherRowHeight", 24, 64, 30)
 }
