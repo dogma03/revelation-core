@@ -31,7 +31,7 @@ QtObject {
     readonly property int letterSpacing: 1
 
     // ---- геометрия ------------------------------------------------
-    readonly property int barHeight: WidgetPrefs.barStyle === "compact" ? 24 : WidgetPrefs.barStyle === "spacious" ? 40 : 30
+    readonly property int barHeight: !Modules.has("bar") ? 0 : WidgetPrefs.barStyle === "compact" ? 24 : WidgetPrefs.barStyle === "spacious" ? 40 : 30
     readonly property int pad: 10
     readonly property int gap: 6
     readonly property int radius: 0        // 0 = строго терминально, без скруглений
